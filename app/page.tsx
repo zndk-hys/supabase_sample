@@ -1,14 +1,7 @@
 import addTodo from "@/actions/addTodo";
+import { TodoRow } from "@/components/TodoRow";
 import { supabase } from "@/lib/supabase";
-
-type Row = {
-  id: number;
-  title: string;
-  notes: string;
-  is_completed: boolean;
-  due_date: string | null;
-  created_at: string;
-}
+import { Row } from "@/types/Row";
 
 export default async function Home() {
   const {data, error} = await supabase
@@ -33,7 +26,7 @@ export default async function Home() {
       <ul>
         {todolist.map(todo => (
           <li key={todo.id}>
-            {todo.title}
+            <TodoRow todo={todo} />
           </li>
         ))}
       </ul>
