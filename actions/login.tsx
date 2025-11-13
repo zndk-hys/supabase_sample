@@ -1,6 +1,7 @@
 'use server'
 
 import { createSupabaseClient } from "@/lib/supabaseServer";
+import { redirect } from 'next/navigation'
 
 export default async function login(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim();
@@ -16,4 +17,6 @@ export default async function login(formData: FormData) {
   if (error) {
     throw error;
   }
+
+  redirect('/');
 }
