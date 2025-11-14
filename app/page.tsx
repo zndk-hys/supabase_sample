@@ -1,10 +1,10 @@
 import addTodo from "@/actions/addTodo";
 import { TodoRow } from "@/components/TodoRow";
-import { createSupabaseClient } from "@/lib/supabaseServer";
+import { createSupabaseClientReadonly } from "@/lib/supabaseServer";
 import { Row } from "@/types/Row";
 
 export default async function Home() {
-  const supabase = await createSupabaseClient();
+  const supabase = await createSupabaseClientReadonly();
   const {data, error} = await supabase
     .from('personal_todo_list')
     .select('*')
